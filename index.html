@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta title and description for SEO -->
+    <title>Neelambari - Nutrition & Meditation Therapy Center</title>
+    <meta name="description" content="Neelambari Nutrition & Meditation Therapy Center offers personalized nutrition consultation, holistic meditation therapy, stress management programs, and natural healing solutions to help you achieve balance, wellness, and a healthier lifestyle.">
+    
+    <!-- Meta Keywords (Primary, Secondary, Local) -->
+    <meta name="keywords" content="nutrition consultation center, meditation therapy near me, holistic health consultation, stress management therapy, natural healing center, wellness consultation, personalized diet plan, meditation for anxiety, natural stress relief, mental wellness therapy, healthy lifestyle coaching, mind body healing, best nutrition consultation center in Kerala, meditation therapy for working professionals, natural treatment for stress and anxiety, diet and meditation combination therapy, women wellness nutrition clinic, meditation center in Kerala, nutrition consultation in Thiruvananthapuram, holistic therapy in Kerala, wellness center near me, stress therapy clinic in Kerala">
+    
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="Neelambari - Nutrition & Meditation Therapy Center">
+    <meta property="og:description" content="Personalized nutrition & meditation therapy for a balanced life.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.neelambari-wellness.com/">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="main.css">
+    
+    <style>
+        /* Home page specific styles */
+        .hero {
+            position: relative;
+            padding: 8rem 0;
+            background: linear-gradient(rgba(232, 245, 233, 0.9), rgba(255, 255, 255, 0.9)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2000&auto=format&fit=crop') center/cover;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-title {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease 0.3s;
+            animation-fill-mode: both;
+        }
+        
+        .hero-btns {
+            animation: fadeInUp 1s ease 0.6s;
+            animation-fill-mode: both;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* About Preview Section */
+        .about-preview {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+        }
+        
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--primary-color);
+            border-radius: 20px;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        /* Services Section */
+        .services-section {
+            background-color: #f7fbfa; /* Light fresh background */
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            text-align: center;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover .service-icon {
+            transform: scale(1.1);
+            color: var(--accent-color);
+        }
+        
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .benefit-icon {
+            background-color: rgba(46, 139, 87, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonials-section::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 50px;
+            font-size: 15rem;
+            font-family: var(--font-heading);
+            color: rgba(255,255,255,0.05);
+            line-height: 1;
+        }
+        
+        .testimonials-section .section-title {
+            color: var(--white);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimonial-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stars {
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-text {
+            color: rgba(255,255,255,0.9);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .client-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .client-name {
+            font-weight: 600;
+            color: var(--white);
+            margin: 0;
+        }
+        
+        /* Minimal CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+            text-align: center;
+            background: url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=1200') center/cover;
+            position: relative;
+        }
+        
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.85); /* Light overlay to keep nature visible but readable */
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .about-preview { flex-direction: column; }
+            .hero-btns { flex-direction: column; }
+        }
+    </style>
+
+    <!-- Schema Markup for Local Business and Health Center -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HealthAndBeautyBusiness",
+      "name": "Neelambari - Nutrition & Meditation Therapy Consultation Center",
+      "image": "https://www.neelambari-wellness.com/images/logo.png",
+      "@id": "",
+      "url": "https://www.neelambari-wellness.com",
+      "telephone": "+919876543210",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Wellness Street, Near Main Junction",
+        "addressLocality": "Thiruvananthapuram",
+        "addressRegion": "Kerala",
+        "postalCode": "695001",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 8.5241,
+        "longitude": 76.9366
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      },
+      "sameAs": [
+        "https://www.facebook.com/neelambariwellness",
+        "https://www.instagram.com/neelambariwellness"
+      ],
+      "priceRange": "$$"
+    }
+    </script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> Neelambari
+            </a>
+            
+            <button class="mobile-menu-btn" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-content">
+                <h1 class="hero-title">Heal Naturally. Live Fully.</h1>
+                <p class="hero-subtitle">Personalized Nutrition & Meditation Therapy for a Balanced Life.</p>
+                <div class="hero-btns">
+                    <a href="packages.html" class="btn btn-primary">Book Consultation</a>
+                    <a href="about.html" class="btn btn-secondary">Our Philosophy</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Preview Section -->
+        <section class="section" id="about">
+            <div class="container about-preview">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=800&auto=format&fit=crop" alt="Natural holistic healing and wellness center environment" loading="lazy">
+                </div>
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left;">Discover Holistic Harmony</h2>
+                    <p>At Neelambari, we believe that true wellness stems from a harmonious relationship between the mind and body. Founded on the principles of natural healing, our center offers a sanctuary for those feeling overwhelmed by modern life.</p>
+                    <p>We blend evidence-based nutritional science with ancient meditation wisdom to create personalized wellness pathways. Whether you are seeking stress relief, dietary correction, or a complete lifestyle overhaul, we are here to guide your journey.</p>
+                    <a href="about.html" class="btn btn-secondary" style="margin-top: 1rem;">Read Our Story <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section services-section">
+            <div class="container">
+                <h2 class="section-title">Our Wellness Services</h2>
+                <div class="services-grid">
+                    <div class="card service-card">
+                        <i class="fa-solid fa-apple-whole service-icon"></i>
+                        <h3>Nutrition Consultation</h3>
+                        <p>Personalized diet plans tailored to your body's unique metabolic needs, promoting healing from within.</p>
+                        <a href="packages.html" style="font-weight: 500;">Learn more <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                    
+                    <div class="card service-card">
+                        <i class="fa-solid fa-om service-icon"></i>
+                        <h3>Meditation Therapy</h3>
+                        <p>Guided, holistic mindfulness practices designed to calm the nervous system and focus the mind.</p>
+                        <a href="packages.html" style="font-weight: 500;">Learn more <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                    
+                    <div class="card service-card">
+                        <i class="fa-solid fa-spa service-icon"></i>
+                        <h3>Stress Management</h3>
+                        <p>Natural therapeutic techniques to alleviate anxiety, combat burnout, and restore mental clarity.</p>
+                        <a href="packages.html" style="font-weight: 500;">Learn more <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                    
+                    <div class="card service-card">
+                        <i class="fa-solid fa-heart-pulse service-icon"></i>
+                        <h3>Mind-Body Healing</h3>
+                        <p>Comprehensive lifestyle and holistic health guidance designed specifically for stress-prone individuals and busy professionals.</p>
+                        <a href="packages.html" style="font-weight: 500;">Learn more <i class="fa-solid fa-chevron-right" style="font-size: 0.8rem;"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Why Choose Natural Healing?</h2>
+                <p style="text-align: center; max-width: 700px; margin: 0 auto;">Our approach targets the root cause of imbalance rather than just treating symptoms, offering sustainable, long-term wellness for families and working professionals.</p>
+                
+                <div class="benefits-grid">
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <h4>Immunity Boost</h4>
+                            <p>Strengthen your body's natural defenses through corrected nutrition.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <h4>Mental Clarity</h4>
+                            <p>Reduce brain fog and improve focus via structured meditation.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fa-solid fa-bed"></i></div>
+                        <div>
+                            <h4>Better Sleep</h4>
+                            <p>Overcome insomnia by regulating stress hormones naturally.</p>
+                        </div>
+                    </div>
+                    <div class="benefit-item">
+                        <div class="benefit-icon"><i class="fa-solid fa-battery-full"></i></div>
+                        <div>
+                            <h4>Sustained Energy</h4>
+                            <p>Replace energy crashes with stable vitality throughout your day.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials-section">
+            <div class="container">
+                <h2 class="section-title">Journeys to Healing</h2>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">"As a working professional, I was completely burnt out. Neelambari's combination therapy of diet and meditation gave me my life back. The environment is so calming, and the approach is deeply caring."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya S." class="client-img" loading="lazy">
+                            <div>
+                                <h4 class="client-name">Priya S.</h4>
+                                <small style="color: rgba(255,255,255,0.7);">Corporate Executive</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">"I struggled with anxiety and poor eating habits for years. The personalized nutrition consultation truly understood my body type. I haven't felt this balanced since my early twenties."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Arjun M." class="client-img" loading="lazy">
+                            <div>
+                                <h4 class="client-name">Arjun M.</h4>
+                                <small style="color: rgba(255,255,255,0.7);">Software Developer</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="stars">★★★★★</div>
+                        <p class="testimonial-text">"A truly holistic healing center. They didn't just give me a diet chart; they taught me how to eat mindfully. The meditation sessions are incredible for deep stress relief."</p>
+                        <div class="client-info">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Lakshmi K." class="client-img" loading="lazy">
+                            <div>
+                                <h4 class="client-name">Lakshmi K.</h4>
+                                <small style="color: rgba(255,255,255,0.7);">Teacher</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action Section -->
+        <section class="cta-section">
+            <div class="container cta-content">
+                <h2 style="font-size: 2.5rem; color: var(--secondary-color);">Ready to Begin Your Wellness Journey?</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 2rem;">Take the first step towards a balanced life. Schedule your personalized consultation today.</p>
+                <a href="contact.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px;">Book Your Appointment</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 1rem;">
+                        <i class="fa-solid fa-leaf"></i> Neelambari
+                    </a>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Empowering individuals through holistic nutrition, guided meditation therapy, and natural stress management techniques.</p>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="packages.html">Therapy Packages</a></li>
+                        <li><a href="blog.html">Wellness Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Wellness Street, Near Main Junction,<br>Thiruvananthapuram, Kerala 695001</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+91 98765 43210</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <span>hello@neelambari-wellness.com</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem; margin-bottom: 10px;">Subscribe for natural healing tips and exclusive combo offers.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" placeholder="Your email address" required aria-label="Email address for newsletter">
+                        <button type="submit" aria-label="Subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Neelambari Nutrition & Meditation Therapy Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

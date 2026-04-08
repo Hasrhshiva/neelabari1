@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Packages | Neelambari</title>
+    <meta name="description"
+        content="Explore our specialized holistic health packages. From personalized diet plans to corporate stress relief and one-on-one meditation therapy for anxiety.">
+    <meta name="keywords"
+        content="personalized diet plan, meditation for anxiety, natural stress relief, diet and meditation combination therapy, stress management programs, women wellness nutrition clinic">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(30, 58, 95, 0.8), rgba(46, 139, 87, 0.8)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2000') center/cover;
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-section {
+            background-color: var(--bg-gradient);
+            padding: 4rem 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+            z-index: 1;
+            transition: var(--transition);
+            border: 1px solid #ebebeb;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured {
+            transform: scale(1.05);
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 15px 45px rgba(46, 139, 87, 0.2);
+            z-index: 2;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(46, 139, 87, 0.3);
+        }
+
+        .plan-title {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .plan-price span {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .plan-desc {
+            margin-bottom: 2rem;
+            min-height: 48px;
+        }
+
+        .plan-features {
+            text-align: left;
+            margin-bottom: 2.5rem;
+            flex-grow: 1;
+        }
+
+        .plan-features li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .plan-features i {
+            color: var(--primary-color);
+            margin-top: 5px;
+        }
+
+        .target-audience {
+            background-color: rgba(46, 139, 87, 0.05);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: auto;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        .target-audience strong {
+            color: var(--secondary-color);
+        }
+
+        @media (max-width: 992px) {
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .pricing-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> Neelambari
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="packages.html" class="active">Packages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Wellness Journeys</h1>
+            <p>Select a personalized path designed to restore your balance and vitality.</p>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <main class="pricing-section">
+        <div class="container">
+            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+                <h2 class="section-title">Our Therapy Packages</h2>
+                <p>We do not believe in quick fixes. Our programs are designed over defined durations allowing your body
+                    and mind the necessary time to adopt new patterns and heal comprehensively.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Basic Nutrition -->
+                <div class="pricing-card">
+                    <h3 class="plan-title">Basic Wellness Plan</h3>
+                    <div class="plan-price">₹4,999<span> / month</span></div>
+                    <p class="plan-desc">A foundational plan focusing primarily on dietary correction and basic
+                        lifestyle adjustments.</p>
+
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Initial 60-min detailed health assessment</li>
+                        <li><i class="fa-solid fa-check"></i> 100% personalized weekly diet charts</li>
+                        <li><i class="fa-solid fa-check"></i> Basic supplement recommendations</li>
+                        <li><i class="fa-solid fa-check"></i> Weekly WhatsApp check-ins</li>
+                        <li><i class="fa-solid fa-check"></i> Duration: 1 Month</li>
+                    </ul>
+
+                    <div class="target-audience">
+                        <strong>Best for:</strong> Individuals looking to manage weight, resolve mild digestive issues,
+                        or improve daily energy levels.
+                    </div>
+
+                    <a href="contact.html?plan=basic" class="btn btn-secondary" style="width: 100%;">Book This Plan</a>
+                </div>
+
+                <!-- Combo Package (Featured) -->
+                <div class="pricing-card featured">
+                    <div class="featured-badge">Most Popular</div>
+                    <h3 class="plan-title">Diet + Mind Combo</h3>
+                    <div class="plan-price">₹12,499<span> / 3 months</span></div>
+                    <p class="plan-desc">The ultimate holistic healing experience combining clinical nutrition with
+                        targeted meditation therapy.</p>
+
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Comprehensive mind-body assessment</li>
+                        <li><i class="fa-solid fa-check"></i> Dynamic nutrition planning</li>
+                        <li><i class="fa-solid fa-check"></i> Two 1-to-1 guided meditation sessions per month</li>
+                        <li><i class="fa-solid fa-check"></i> Custom recorded meditations for daily practice</li>
+                        <li><i class="fa-solid fa-check"></i> Priority direct support from consultant</li>
+                        <li><i class="fa-solid fa-check"></i> Duration: 3 Months</li>
+                    </ul>
+
+                    <div class="target-audience">
+                        <strong>Best for:</strong> Women dealing with hormonal imbalances (PCOS/Thyroid), chronic
+                        anxiety sufferers, and those looking for a complete lifestyle reset.
+                    </div>
+
+                    <a href="contact.html?plan=combo" class="btn btn-primary"
+                        style="width: 100%; font-size: 1.1rem; padding: 15px;">Transform Your Life</a>
+                </div>
+
+                <!-- Corporate/1-to-1 Meditation -->
+                <div class="pricing-card">
+                    <h3 class="plan-title">Stress Relief Center</h3>
+                    <div class="plan-price">₹6,999<span> / month</span></div>
+                    <p class="plan-desc">Intensive meditation and stress management therapy aimed at breaking burnout
+                        cycles.</p>
+
+                    <ul class="plan-features">
+                        <li><i class="fa-solid fa-check"></i> Stress triggers diagnosis</li>
+                        <li><i class="fa-solid fa-check"></i> Four 1-to-1 intensive meditation sessions</li>
+                        <li><i class="fa-solid fa-check"></i> Breathwork (Pranayama) training</li>
+                        <li><i class="fa-solid fa-check"></i> Corporate burnout recovery techniques</li>
+                        <li><i class="fa-solid fa-check"></i> Duration: 1 Month</li>
+                    </ul>
+
+                    <div class="target-audience">
+                        <strong>Best for:</strong> Working professionals, executives, and individuals experiencing high
+                        mental fatigue or chronic insomnia.
+                    </div>
+
+                    <a href="contact.html?plan=stress" class="btn btn-secondary" style="width: 100%;">Book This Plan</a>
+                </div>
+            </div>
+
+            <div
+                style="text-align: center; margin-top: 4rem; padding: 2rem; background-color: var(--white); border-radius: 15px; border: 1px dashed var(--primary-color);">
+                <i class="fa-solid fa-building"
+                    style="font-size: 2rem; color: var(--secondary-color); margin-bottom: 1rem;"></i>
+                <h3 style="color: var(--secondary-color);">Corporate Packages Available</h3>
+                <p>We offer specialized wellness workshops, group meditation therapy, and ergonomic health consultations
+                    tailored for corporate teams. Reduce absenteeism and boost team morale.</p>
+                <a href="contact.html"
+                    style="font-weight: 600; text-decoration: underline; margin-top: 10px; display: inline-block;">Contact
+                    us for custom corporate pricing</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 1rem;">
+                        <i class="fa-solid fa-leaf"></i> Neelambari
+                    </a>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Empowering individuals through holistic
+                        nutrition, guided meditation therapy, and natural stress management techniques.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="packages.html">Therapy Packages</a></li>
+                        <li><a href="blog.html">Wellness Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i><span>Wellness Street, Thiruvananthapuram, Kerala
+                                695001</span></li>
+                        <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
+                        <li><i class="fa-solid fa-envelope"></i><span>hello@neelambari-wellness.com</span></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <form class="newsletter-form"
+                        onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <input type="email" placeholder="Your email address" required aria-label="Email Address">
+                        <button type="submit" aria-label="Subscribe">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Neelambari Nutrition & Meditation Therapy Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

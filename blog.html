@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Blog | Neelambari</title>
+    <meta name="description"
+        content="Explore insightful articles on nutrition, meditation techniques, stress management, healthy recipes, and mental wellness from Neelambari experts.">
+    <meta name="keywords"
+        content="nutrition tips, meditation techniques, stress management, healthy recipes, mental wellness, SEO optimized wellness blog">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(30, 58, 95, 0.8), rgba(46, 139, 87, 0.8)), url('https://images.unsplash.com/photo-1499209974431-9dddcece7f88?q=80&w=2000') center/cover;
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-container {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 3rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: var(--white);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--soft-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .blog-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-category {
+            color: var(--primary-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .blog-title a {
+            color: var(--secondary-color);
+        }
+
+        .blog-title a:hover {
+            color: var(--primary-color);
+        }
+
+        .blog-excerpt {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Sidebar styling */
+        .sidebar {
+            position: sticky;
+            top: 100px;
+        }
+
+        .widget {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .widget-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .category-list li {
+            margin-bottom: 0.8rem;
+        }
+
+        .category-list a {
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .category-list a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 4rem;
+        }
+
+        .page-link {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .page-link.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .page-link:hover:not(.active) {
+            background: var(--text-light);
+            color: var(--white);
+        }
+
+        @media (max-width: 992px) {
+            .blog-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> Neelambari
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Wellness Journal</h1>
+            <p>Insights, guides, and inspiration for your holistic health journey.</p>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="section">
+        <div class="container blog-container">
+
+            <!-- Main Content Area -->
+            <div class="main-content">
+                <div class="blog-grid">
+
+                    <!-- Blog Artice 1 -->
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?q=80&w=800"
+                            alt="Healthy fresh salad bowl" class="blog-img" loading="lazy">
+                        <div class="blog-content">
+                            <span class="blog-category">Nutrition Tips</span>
+                            <h2 class="blog-title"><a href="#">5 Anti-Inflammatory Foods to Add to Your Diet Today</a>
+                            </h2>
+                            <p class="blog-excerpt">Chronic inflammation is the root cause of many modern diseases.
+                                Discover how simple additions to your daily meals can naturally reduce systemic
+                                inflammation.</p>
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> Oct 15, 2025</span>
+                                <span><i class="fa-regular fa-clock"></i> 5 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Artice 2 -->
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1545389336-eaeecece96ef?q=80&w=800"
+                            alt="Person meditating by evaluating calm space" class="blog-img" loading="lazy">
+                        <div class="blog-content">
+                            <span class="blog-category">Meditation Techniques</span>
+                            <h2 class="blog-title"><a href="#">A Beginner's Guide to Mindfulness at Work</a></h2>
+                            <p class="blog-excerpt">Feeling overwhelmed at the office? Learn three discreet, 60-second
+                                mindfulness techniques you can practice right at your desk to combat stress spikes.</p>
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> Oct 02, 2025</span>
+                                <span><i class="fa-regular fa-clock"></i> 7 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Artice 3 -->
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800"
+                            alt="Person finding mental peace" class="blog-img" loading="lazy">
+                        <div class="blog-content">
+                            <span class="blog-category">Mental Wellness</span>
+                            <h2 class="blog-title"><a href="#">Understanding the Gut-Brain Connection</a></h2>
+                            <p class="blog-excerpt">Why your digestive health directly impacts your mood, anxiety
+                                levels, and cognitive function. Unraveling the science behind holistic mental health.
+                            </p>
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> Sep 28, 2025</span>
+                                <span><i class="fa-regular fa-clock"></i> 8 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Blog Artice 4 -->
+                    <article class="blog-card">
+                        <img src="https://images.unsplash.com/photo-1512413513075-813c9e6bb07d?q=80&w=800"
+                            alt="Aroma candles and spa items" class="blog-img" loading="lazy">
+                        <div class="blog-content">
+                            <span class="blog-category">Stress Management</span>
+                            <h2 class="blog-title"><a href="#">How to Build an Evening Wind-Down Routine for Better
+                                    Sleep</a></h2>
+                            <p class="blog-excerpt">Struggling with insomnia? Your pre-bed rituals dictate your sleep
+                                architecture. Here is a scientifically-backed routine to signal safety to your nervous
+                                system.</p>
+                            <div class="blog-meta">
+                                <span><i class="fa-regular fa-calendar"></i> Sep 15, 2025</span>
+                                <span><i class="fa-regular fa-clock"></i> 6 min read</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="pagination">
+                    <a href="#" class="page-link active">1</a>
+                    <a href="#" class="page-link">2</a>
+                    <a href="#" class="page-link">3</a>
+                    <a href="#" class="page-link"><i class="fa-solid fa-chevron-right"></i></a>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="widget">
+                    <h3 class="widget-title">Categories</h3>
+                    <ul class="category-list">
+                        <li><a href="#">Nutrition Tips <span>(12)</span></a></li>
+                        <li><a href="#">Meditation Techniques <span>(8)</span></a></li>
+                        <li><a href="#">Stress Management <span>(15)</span></a></li>
+                        <li><a href="#">Healthy Recipes <span>(20)</span></a></li>
+                        <li><a href="#">Mental Wellness <span>(10)</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="widget">
+                    <h3 class="widget-title">Newsletter</h3>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Get the latest wellness insights delivered
+                        directly to your inbox.</p>
+                    <form class="newsletter-form" style="flex-direction: column; gap: 10px;"
+                        onsubmit="event.preventDefault(); alert('Subscribed!');">
+                        <input type="email" placeholder="Your email address"
+                            style="border: 1px solid #ccc; border-radius: 5px; width: 100%;" required>
+                        <button type="submit" style="border-radius: 5px; width: 100%;">Subscribe</button>
+                    </form>
+                </div>
+            </aside>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="logo" style="color: white; margin-bottom: 1rem;">
+                        <i class="fa-solid fa-leaf"></i> Neelambari
+                    </a>
+                    <p style="color: rgba(255,255,255,0.7); font-size: 0.95rem;">Empowering individuals through holistic
+                        nutrition, guided meditation therapy, and natural stress management techniques.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="packages.html">Therapy Packages</a></li>
+                        <li><a href="blog.html">Wellness Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-contact">
+                        <li><i class="fa-solid fa-location-dot"></i><span>Wellness Street, Thiruvananthapuram, Kerala
+                                695001</span></li>
+                        <li><i class="fa-solid fa-phone"></i><span>+91 98765 43210</span></li>
+                        <li><i class="fa-solid fa-envelope"></i><span>hello@neelambari-wellness.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Neelambari Nutrition & Meditation Therapy Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

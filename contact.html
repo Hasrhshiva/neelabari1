@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Neelambari - Wellness Center</title>
+    <meta name="description"
+        content="Get in touch with Neelambari Nutrition & Meditation Therapy Center. Book a consultation, view our working hours, or find our location in Kerala.">
+    <meta name="keywords"
+        content="contact Neelambari, wellness center near me, meditation center in Kerala, book nutrition consultation, stress therapy clinic in Kerala">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="main.css">
+
+    <style>
+        .page-header {
+            background: linear-gradient(rgba(30, 58, 95, 0.8), rgba(46, 139, 87, 0.8)), url('https://images.unsplash.com/photo-1444418185997-1145402101e0?q=80&w=2000') center/cover;
+            padding: 6rem 0;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .page-header h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-form-wrapper {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46, 139, 87, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .contact-info-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(46, 139, 87, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .info-details h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .info-details p {
+            margin-bottom: 0;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 350px;
+            background: #e9ecef;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 1rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed #ccc;
+        }
+
+        .map-wrapper span {
+            color: #6c757d;
+            font-weight: 500;
+        }
+
+        /* FAQ Section styling */
+        .faq-section {
+            background-color: var(--white);
+            margin-top: 4rem;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid #eaeaea;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.2rem 1.5rem;
+            background: #f9f9f9;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: #f1f1f1;
+        }
+
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: var(--white);
+        }
+
+        .faq-answer-inner {
+            padding: 1.5rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-leaf"></i> Neelambari
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle Navigation"><i class="fa-solid fa-bars"></i></button>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="packages.html">Packages</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Get in Touch</h1>
+            <p>Ready to start your healing journey? We wait to hear from you.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <main class="section">
+        <div class="container contact-container">
+
+            <!-- Contact Form -->
+            <div class="contact-form-wrapper">
+                <h2 style="color: var(--secondary-color); margin-bottom: 2rem;">Send Us a Message</h2>
+                <form
+                    onsubmit="event.preventDefault(); alert('Message sent successfully! Our team will contact you shortly.');">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="+91 98765 43210">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interest">Area of Interest</label>
+                        <select id="interest" class="form-control">
+                            <option value="">Select a service</option>
+                            <option value="nutrition">Nutrition Consultation</option>
+                            <option value="meditation">Meditation Therapy</option>
+                            <option value="combo">Diet + Mind Combo</option>
+                            <option value="corporate">Corporate Packages</option>
+                            <option value="other">General Inquiry</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" class="form-control" rows="5"
+                            placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Book Consultation
+                        Request</button>
+                    <p style="text-align: center; margin-top: 15px; font-size: 0.9rem; color: #888;">No payment required
+                        at this stage.</p>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-info-wrapper">
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="info-details">
+                        <h3>Our Location</h3>
+                        <p>Wellness Street, Near Main Junction<br>Thiruvananthapuram, Kerala 695001, India</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="info-details">
+                        <h3>Contact Numbers</h3>
+                        <p>Main Desk: +91 98765 43210<br>Consultation: +91 98765 43211</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="info-details">
+                        <h3>Email Address</h3>
+                        <p>Appointments: hello@neelambari-wellness.com<br>Support: care@neelambari-wellness.com</p>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon"><i class="fa-regular fa-clock"></i></div>
+                    <div class="info-details">
+                        <h3>Working Hours</h3>
+                        <p>Monday - Friday: 09:00 AM - 06:00 PM<br>Saturday: 09:00 AM - 02:00 PM<br>Sunday: Closed</p>
+                    </div>
+                </div>
+
+                <!-- Google Maps Placeholder -->
+                <div class="map-wrapper" aria-label="Google Maps Location Placeholder">
+                    <span>[ Google Maps Interactive Map Placeholder ]</span>
+                    <!-- Real code would be: <iframe src="..." width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe> -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FAQ Section -->
+    <section class="section faq-section">
+        <div class="container faq-container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do I need any prior experience with meditation?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Not at all. Our meditation therapies are designed for absolute beginners. We demystify the
+                        process and start with simple, guided breathing exercises before moving to deeper practices.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Are the nutrition plans vegetarian/vegan friendly?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Absolutely. Every single diet chart is 100% personalized. Whether you are vegan, gluten-free, or
+                        have specific food allergies, we tailor the nutrition plan to your exact biochemical needs and
+                        preferences.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is this covered by medical insurance?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Currently, our holistic health consultations are considered elective preventative care and are
+                        generally not covered by standard Indian medical insurance providers. We do provide detailed
+                        invoices for those with flexible corporate wellness allowances.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do you offer online consultations?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Yes! While we love hosting clients at our physical center in Kerala, all our packages (including
+                        1-to-1 guided meditation) can be successfully administered virtually via Zoom for our
+                        international and out-of-state clients.
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How long until I see results?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <div class="faq-answer-inner">
+                        Holistic healing is a journey, not a quick fix. Most clients report feeling more energetic and
+                        emotionally stable within the first 10-14 days. However, deeper hormonal balancing and cellular
+                        healing typically take 3 to 6 months of consistent practice.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p>&copy; 2026 Neelambari Nutrition & Meditation Therapy Center. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple script to pre-select package based on URL param
+        document.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const plan = urlParams.get('plan');
+            if (plan) {
+                const selectElement = document.getElementById('interest');
+                if (selectElement) {
+                    Array.from(selectElement.options).forEach(option => {
+                        if (option.value === plan) {
+                            option.selected = true;
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
